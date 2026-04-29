@@ -1,0 +1,325 @@
+/* Reset & Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #0f1115;
+    color: #e0e6ed;
+    line-height: 1.6;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Dashboard Container */
+.app-container {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* Sidebar Navigation */
+.sidebar {
+    width: 260px;
+    background-color: #14171d;
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    flex-direction: column;
+    padding: 2rem 1.5rem;
+}
+
+.logo {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 3rem;
+    text-align: center;
+}
+
+.bull { color: #ffffff; }
+.eye { color: #00e676; }
+
+.nav-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex-grow: 1;
+}
+
+.nav-btn {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: transparent;
+    border: none;
+    color: #8b949e;
+    font-size: 1rem;
+    font-family: inherit;
+    padding: 0.8rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s ease;
+}
+
+.nav-btn:hover {
+    background-color: rgba(255, 255, 255, 0.03);
+    color: #e0e6ed;
+}
+
+.nav-btn.active {
+    background-color: rgba(0, 230, 118, 0.1);
+    color: #00e676;
+}
+
+.global-controls {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.global-controls label {
+    font-size: 0.85rem;
+    color: #8b949e;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.styled-select {
+    background-color: #242933;
+    color: #e0e6ed;
+    border: 1px solid #3b4252;
+    padding: 0.6rem 1rem;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.3s;
+    width: 100%;
+}
+
+.styled-select:focus {
+    border-color: #00e676;
+}
+
+/* Main Content Area */
+.main-content {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: 2rem 3rem;
+    background-color: #0f1115;
+}
+
+.view-section {
+    display: none;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+.view-section.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.view-header {
+    margin-bottom: 2rem;
+}
+
+.view-header h2 {
+    font-size: 2rem;
+    color: #ffffff;
+    margin-bottom: 0.5rem;
+}
+
+.view-header p {
+    color: #8b949e;
+}
+
+/* Panels */
+.panel {
+    background: #1a1d24;
+    border-radius: 12px;
+    padding: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    margin-bottom: 2rem;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.panel-header h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+/* Charts */
+.tv-chart-container {
+    position: relative;
+    height: 500px;
+    width: 100%;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.chart-container {
+    position: relative;
+    height: 400px;
+    width: 100%;
+    background-color: #14171d;
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+/* Trend Insights */
+.trend-insights {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background-color: rgba(0, 230, 118, 0.05);
+    border-left: 4px solid #00e676;
+    border-radius: 4px;
+}
+
+.trend-insights h3 {
+    font-size: 1rem;
+    color: #00e676;
+    margin-bottom: 0.5rem;
+}
+
+.trend-insights p {
+    font-size: 0.95rem;
+    color: #b0bec5;
+}
+
+/* Profit/Loss Form */
+.pnl-panel {
+    max-width: 600px;
+}
+
+.pnl-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.form-group label {
+    font-size: 0.85rem;
+    color: #8b949e;
+}
+
+.form-group input {
+    background-color: #242933;
+    border: 1px solid #3b4252;
+    color: #ffffff;
+    padding: 0.85rem;
+    border-radius: 6px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus {
+    border-color: #00e676;
+}
+
+::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    cursor: pointer;
+}
+
+.btn-calculate {
+    background-color: #00e676;
+    color: #000000;
+    font-weight: 600;
+    border: none;
+    padding: 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 0.5rem;
+    transition: background-color 0.3s, transform 0.1s;
+    font-size: 1rem;
+}
+
+.btn-calculate:hover {
+    background-color: #00c853;
+}
+
+.btn-calculate:active {
+    transform: scale(0.98);
+}
+
+/* Profit/Loss Result */
+.pnl-result {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    border-radius: 8px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.pnl-result.hidden {
+    display: none;
+}
+
+.pnl-result.profit {
+    background-color: rgba(0, 230, 118, 0.1);
+    border: 1px solid rgba(0, 230, 118, 0.3);
+}
+
+.pnl-result.profit #pnl-status,
+.pnl-result.profit .pnl-amount,
+.pnl-result.profit .pnl-percent { color: #00e676; }
+
+.pnl-result.loss {
+    background-color: rgba(255, 82, 82, 0.1);
+    border: 1px solid rgba(255, 82, 82, 0.3);
+}
+
+.pnl-result.loss #pnl-status,
+.pnl-result.loss .pnl-amount,
+.pnl-result.loss .pnl-percent { color: #ff5252; }
+
+.pnl-result.neutral {
+    background-color: rgba(139, 148, 158, 0.1);
+    border: 1px solid rgba(139, 148, 158, 0.3);
+}
+
+.pnl-result.neutral #pnl-status,
+.pnl-result.neutral .pnl-amount,
+.pnl-result.neutral .pnl-percent { color: #8b949e; }
+
+#pnl-status {
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+}
+
+.pnl-amount {
+    font-size: 2.5rem;
+    font-weight: 700;
+}
+
+.pnl-percent {
+    font-size: 1.1rem;
+    font-weight: 600;
+}

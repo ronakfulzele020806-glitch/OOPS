@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BULLSEYE - Stock Market Analysis</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- Chart.js for Trend Lines -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- TradingView Lightweight Charts for Candlestick & Volume -->
+    <script src="https://unpkg.com/lightweight-charts/dist/lightweight-charts.standalone.production.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="bull">BULLS</span><span class="eye">EYE</span>
+            </div>
+            <nav class="nav-menu">
+                <button class="nav-btn active" data-target="view-market">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+                    Market Overview
+                </button>
+                <button class="nav-btn" data-target="view-trends">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                    Future Trends
+                </button>
+                <button class="nav-btn" data-target="view-pnl">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 18V6"/></svg>
+                    Profit / Loss
+                </button>
+            </nav>
+            <div class="global-controls">
+                <label for="global-stock-selector">Active Asset</label>
+                <select id="global-stock-selector" class="styled-select">
+                    <option value="AAPL">Apple (AAPL)</option>
+                    <option value="TSLA">Tesla (TSLA)</option>
+                    <option value="RELIANCE">Reliance (RELIANCE)</option>
+                </select>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- View 1: Market Overview (Candlesticks + Volume) -->
+            <section id="view-market" class="view-section active">
+                <header class="view-header">
+                    <h2>Market Overview</h2>
+                    <p>Live candlestick and volume data for the selected asset.</p>
+                </header>
+                <div class="panel">
+                    <div id="tv-chart" class="tv-chart-container"></div>
+                </div>
+            </section>
+
+            <!-- View 2: Future Trends -->
+            <section id="view-trends" class="view-section">
+                <header class="view-header">
+                    <h2>Future Trends</h2>
+                    <p>Mathematical projections and trend analysis.</p>
+                </header>
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>Trend Projection Model</h3>
+                        <div class="controls">
+                            <select id="trend-selector" class="styled-select">
+                                <option value="none">No Trend</option>
+                                <option value="linear">Linear Regression</option>
+                                <option value="sma">Simple Moving Avg (SMA)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="trendChart"></canvas>
+                    </div>
+                    <div class="trend-insights">
+                        <h3>Analysis Output</h3>
+                        <p id="trend-output">Select a trend model to see future projections.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- View 3: Profit / Loss Calculator -->
+            <section id="view-pnl" class="view-section">
+                <header class="view-header">
+                    <h2>Profit / Loss Calculator</h2>
+                    <p>Calculate your potential or realized returns.</p>
+                </header>
+                <div class="panel pnl-panel">
+                    <form id="pnl-form" class="pnl-form">
+                        <div class="form-group">
+                            <label for="buy-date">Buy Date</label>
+                            <input type="date" id="buy-date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="buy-price">Buy Price (₹ / $)</label>
+                            <input type="number" id="buy-price" placeholder="e.g. 150" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="sell-date">Sell Date</label>
+                            <input type="date" id="sell-date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="sell-price">Sell Price (₹ / $)</label>
+                            <input type="number" id="sell-price" placeholder="e.g. 180" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="quantity">Quantity</label>
+                            <input type="number" id="quantity" value="10" required>
+                        </div>
+                        <button type="submit" class="btn-calculate">Calculate Profit / Loss</button>
+                    </form>
+                    
+                    <div id="pnl-result" class="pnl-result hidden">
+                        <h3 id="pnl-status">Profit</h3>
+                        <p class="pnl-amount" id="pnl-amount">0.00</p>
+                        <p class="pnl-percent" id="pnl-percent">0%</p>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- JS -->
+    <script src="app.js"></script>
+</body>
+</html>
